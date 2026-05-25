@@ -1,0 +1,25 @@
+services:
+  acc-web:
+    build:
+      dockerfile: Dockerfile
+      context: accounting
+    volumes:
+      - ./accounting:/app
+    ports:
+      - ${EXPOSE_ACCOUNTING_WEB_PORT:-8000}:8000
+
+  db:
+    image: postgres:14
+    user: postgres
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - shit-postgres-data:/var/lib/postgresql/data
+    ports:
+      - ${EXPOSE_DATABASE_PORT:-5432}:5432
+
+
+volumes:
+  shit-postgres-data:
+    external: true
